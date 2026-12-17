@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>신병을 위한 온톨로지 기반 심리 안정 및 병영생활 가이드 AI · MVP 초안</title>
+<style>
+:root{--y:#FFD400;--y2:#FFE55C;--y3:#FFF6BF;--ink:#1B1B16;--mut:#5c5a4a;--line:#e9e2b4;--bg:#FFFDF2;--red:#D9342B}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;word-break:keep-all}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:20;background:rgba(255,212,0,.96);backdrop-filter:blur(6px);border-bottom:2px solid var(--ink)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+nav b{font-size:15px}
+nav ul{display:flex;gap:18px;list-style:none;font-size:14px;font-weight:600}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+@media(max-width:700px){nav ul{display:none}}
+.hero{background:var(--y);padding:72px 0 88px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:var(--y2);opacity:.7}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+.tag{display:inline-block;background:var(--ink);color:var(--y);font-size:13px;font-weight:700;padding:5px 12px;border-radius:99px;margin-bottom:18px}
+h1{font-size:clamp(30px,5vw,50px);line-height:1.2;letter-spacing:-.02em}
+.hero p.sub{margin-top:18px;font-size:18px;font-weight:500;max-width:520px}
+.btns{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 24px;border-radius:12px;font-weight:800;text-decoration:none;border:2px solid var(--ink);font-size:15px;cursor:pointer}
+.btn.dark{background:var(--ink);color:var(--y)}
+.btn.light{background:#fff}
+.btn:hover{transform:translateY(-2px)}
+.statcard{background:#fff;border:2px solid var(--ink);border-radius:20px;padding:24px;box-shadow:8px 8px 0 var(--ink)}
+.statcard .n{font-size:44px;font-weight:900;line-height:1}
+.statcard small{display:block;color:var(--mut);font-size:13px;margin:6px 0 16px}
+.statcard hr{border:0;border-top:1px dashed #bbb;margin:12px 0}
+section{padding:80px 0}
+section.alt{background:var(--y3)}
+.eyebrow{font-weight:800;font-size:13px;letter-spacing:.08em;background:var(--y);display:inline-block;padding:2px 10px;border-radius:4px;margin-bottom:12px}
+h2{font-size:clamp(24px,3.4vw,34px);line-height:1.3;letter-spacing:-.01em}
+.lead{color:var(--mut);margin-top:10px;max-width:680px}
+.grid{display:grid;gap:18px;margin-top:34px}
+.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:860px){.g3,.g4{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.g3,.g2,.g4{grid-template-columns:1fr}}
+.card{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:22px}
+.card h3{font-size:17px;margin-bottom:6px}
+.card p{font-size:14.5px;color:var(--mut)}
+.card .big{font-size:34px;font-weight:900;background:linear-gradient(transparent 55%,var(--y) 55%);display:inline-block}
+.num{width:30px;height:30px;border-radius:50%;background:var(--y);border:2px solid var(--ink);display:grid;place-items:center;font-weight:900;margin-bottom:10px}
+/* demo */
+.demo{display:grid;grid-template-columns:380px 1fr;gap:28px;margin-top:34px;align-items:start}
+@media(max-width:900px){.demo{grid-template-columns:1fr}}
+.phone{background:#fff;border:3px solid var(--ink);border-radius:28px;overflow:hidden;box-shadow:8px 8px 0 var(--ink);display:flex;flex-direction:column;height:600px}
+.ph-head{background:var(--y);padding:14px 16px;border-bottom:2px solid var(--ink);display:flex;align-items:center;gap:10px}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--y);display:grid;place-items:center;font-weight:900}
+.ph-head b{display:block;font-size:14px;line-height:1.2}.ph-head small{font-size:11px}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:#FFFBE0}
+.m{max-width:86%;padding:10px 13px;border-radius:16px;font-size:14px;white-space:pre-line}
+.m.bot{background:#fff;border:1.5px solid var(--ink);border-top-left-radius:4px;align-self:flex-start}
+.m.me{background:var(--y);border:1.5px solid var(--ink);border-top-right-radius:4px;align-self:flex-end;font-weight:600}
+.m .src{display:block;margin-top:8px;font-size:11.5px;color:var(--mut);border-top:1px dashed #ccc;padding-top:6px}
+.crisis{background:#FFF0EE;border:2px solid var(--red);border-radius:14px;padding:12px;align-self:flex-start;max-width:92%;font-size:13.5px}
+.crisis b{color:var(--red)}
+.crisis .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.crisis button{font:inherit;font-weight:700;font-size:13px;border:2px solid var(--ink);background:#fff;border-radius:10px;padding:6px 12px;cursor:pointer}
+.crisis button.p{background:var(--red);color:#fff;border-color:var(--red)}
+.chips{padding:8px 12px;display:flex;gap:6px;flex-wrap:wrap;border-top:1px solid var(--line);background:#fff}
+.chips button{font:inherit;font-size:12px;font-weight:600;border:1.5px solid var(--ink);background:var(--y3);border-radius:99px;padding:4px 10px;cursor:pointer}
+.chips button:hover{background:var(--y)}
+.inp{display:flex;border-top:2px solid var(--ink)}
+.inp input{flex:1;border:0;padding:14px;font:inherit;font-size:14px;outline:none}
+.inp button{border:0;border-left:2px solid var(--ink);background:var(--ink);color:var(--y);font-weight:800;padding:0 18px;cursor:pointer;font-family:inherit}
+.typing{opacity:.6;font-style:italic}
+.panel{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:22px}
+.panel h3{font-size:16px;margin-bottom:4px}
+.panel .hint{font-size:13px;color:var(--mut);margin-bottom:14px}
+.profile{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.pill{font-size:12px;font-weight:700;background:var(--ink);color:var(--y);padding:3px 10px;border-radius:99px}
+.graph{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;position:relative}
+.col h4{font-size:11.5px;letter-spacing:.05em;color:var(--mut);margin-bottom:6px}
+.node{border:2px solid var(--ink);border-radius:10px;padding:7px 9px;font-size:12.5px;margin-bottom:8px;background:#fafafa;color:#999;border-color:#ddd;transition:.3s}
+.node.on{background:var(--y);color:var(--ink);border-color:var(--ink);font-weight:700;transform:scale(1.03)}
+.node.on.risk{background:#FFD9D5;border-color:var(--red)}
+.trace{margin-top:10px;font-size:13px;background:var(--y3);border-radius:10px;padding:10px 12px;min-height:44px}
+.note{margin-top:14px;font-size:12.5px;color:var(--mut)}
+/* flow */
+.flow{display:flex;gap:0;margin-top:34px;flex-wrap:wrap}
+.flow .st{flex:1;min-width:170px;background:#fff;border:2px solid var(--ink);padding:18px;margin:-1px;position:relative}
+.flow .st:first-child{border-radius:16px 0 0 16px}.flow .st:last-child{border-radius:0 16px 16px 0}
+.flow .st:nth-child(odd){background:var(--y)}
+.flow h3{font-size:15px}.flow p{font-size:13px;margin-top:4px}
+@media(max-width:700px){.flow .st{flex-basis:100%;border-radius:0!important}}
+table{width:100%;border-collapse:collapse;margin-top:28px;background:#fff;border:2px solid var(--ink);font-size:14px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--y);font-weight:800}
+tr:last-child td{border-bottom:0}
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:34px;border-top:4px solid var(--ink)}
+@media(max-width:700px){.tl{grid-template-columns:1fr 1fr}}
+.tl div{padding:16px 12px 0;position:relative}
+.tl div:before{content:"";position:absolute;top:-11px;left:12px;width:18px;height:18px;border-radius:50%;background:var(--y);border:3px solid var(--ink)}
+.tl b{display:block;font-size:13px;color:var(--mut)}.tl h4{font-size:16px;margin:2px 0}.tl p{font-size:13px;color:var(--mut)}
+.cta{background:var(--y);text-align:center;padding:80px 0;border-top:3px solid var(--ink)}
+.cta h2{font-size:clamp(26px,4vw,40px)}
+.cta p{margin:12px auto 26px;max-width:560px}
+footer{background:var(--ink);color:#bbb;font-size:12.5px;padding:26px 0;text-align:center}
+footer b{color:var(--y)}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <b>🟡 병영생활 가이드 AI <span style="font-weight:500">· MVP 초안</span></b>
+  <ul><li><a href="#problem">문제</a></li><li><a href="#demo">체험하기</a></li><li><a href="#how">작동 방식</a></li><li><a href="#trust">비밀보장</a></li><li><a href="#biz">사업모델</a></li><li><a href="#road">로드맵</a></li></ul>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="tag">2026 동계 K-국방 보건의료 리더스캠프 · 5팀</span>
+    <h1>고민이 위기가 되기 전,<br>먼저 듣는 AI</h1>
+    <p class="sub">낯선 계급 문화와 일과 속에서 “이걸 물어봐도 되나?” 망설이는 신병을 위해, 우리 부대 규정에 맞는 안내와 마음의 안정, 필요할 땐 실제 도움 연결까지.</p>
+    <div class="btns"><a class="btn dark" href="#demo">AI에게 물어보기 →</a><a class="btn light" href="#how">어떻게 작동하나요</a></div>
+  </div>
+  <div class="statcard">
+    <div class="n">81.5%</div><small>복무부적합 조기 전역 25,532명 중 심리적 요인 (2019~2023)</small>
+    <hr>
+    <div class="n" style="font-size:32px">약 18만 명</div><small>해마다 같은 적응기를 지나는 현역 입영 인원 (2025)</small>
+    <hr>
+    <div class="n" style="font-size:32px">“물어보기 눈치 보여요”</div><small>가장 큰 불편 = 질문 망설임</small>
+  </div>
+</div></header>
+
+<section id="problem"><div class="wrap">
+  <span class="eyebrow">PROBLEM</span>
+  <h2>말 못 하고 키우는 적응 문제</h2>
+  <p class="lead">입대 초기 신병은 선임에게 묻기 부담스럽고, 상담은 ‘문제 있는 사람’으로 보일까 꺼립니다. 결국 혼자 참다가 어려움이 커진 뒤에야 드러납니다.</p>
+  <div class="grid g4">
+    <div class="card"><div class="num">1</div><h3>위축된 시작</h3><p>선임 지시 속에서 “뭘 해야 하지?”</p></div>
+    <div class="card"><div class="num">2</div><h3>눈치로 배우기</h3><p>보고 따라 하지만 정확한 규정은 모름</p></div>
+    <div class="card" style="background:var(--y)"><div class="num" style="background:#fff">3</div><h3>질문 망설임 ★</h3><p style="color:var(--ink)">“지금 물어봐도 되나?” 찍힐까 봐 못 묻는다</p></div>
+    <div class="card"><div class="num">4</div><h3>동기에게 묻기</h3><p>동기도 잘 모르고 사수마다 말이 다름</p></div>
+  </div>
+  <table>
+    <tr><th>기존 창구</th><th>한계</th><th>우리가 메우는 빈틈</th></tr>
+    <tr><td>선임·간부에게 질문</td><td>계급 차이, 눈치</td><td>익명으로 언제든 질문</td></tr>
+    <tr><td>병영생활 전문상담관</td><td>‘문제 있는 사람’으로 보일까 꺼림</td><td>상담 전 단계의 낮은 문턱, 필요 시 연결</td></tr>
+    <tr><td>국방헬프콜 1303</td><td>위기 상황용</td><td>일상 대화 중 위험 신호 시 연결</td></tr>
+    <tr><td>장병e음 AI 챗봇</td><td>규정·복지·휴가 안내 중심</td><td>부대 맞춤 안내 + 심리 안정 + 위기 연결</td></tr>
+  </table>
+</div></section>
+
+<section id="demo" class="alt"><div class="wrap">
+  <span class="eyebrow">LIVE DEMO</span>
+  <h2>신병이 되어 질문해 보세요</h2>
+  <p class="lead">아래는 규칙 기반 체험 데모입니다. 질문이 들어오면 오른쪽 온톨로지에서 어떤 관계를 따라 답이 만들어지는지 함께 보여줍니다. (가상의 ‘OO대대’ 데이터)</p>
+  <div class="demo">
+    <div class="phone">
+      <div class="ph-head"><div class="avatar">길</div><div><b>병영생활 가이드</b><small>대화 원문은 저장되지 않아요 · 지휘계통 열람 불가</small></div></div>
+      <div class="msgs" id="msgs"></div>
+      <div class="chips" id="chips"></div>
+      <form class="inp" id="form"><input id="q" placeholder="궁금한 것, 고민되는 것을 적어 보세요" autocomplete="off"><button>보내기</button></form>
+    </div>
+    <div class="panel">
+      <h3>🧭 이 답이 만들어진 경로 (온톨로지)</h3>
+      <div class="hint">계급·부대·시기 맥락과 고민·위험 신호를 연결해, 근거 규정과 도움 기관까지 찾아갑니다.</div>
+      <div class="profile"><span class="pill">이등병</span><span class="pill">OO사단 OO대대</span><span class="pill">자대 배치 3주차</span><span class="pill">페르소나 김민수(21)</span></div>
+      <div class="graph">
+        <div class="col"><h4>맥락 · 사람</h4>
+          <div class="node on" data-k="rank">계급: 이등병</div>
+          <div class="node on" data-k="unit">부대: OO대대</div>
+          <div class="node on" data-k="week">시기: 3주차</div></div>
+        <div class="col"><h4>문제 · 상황·고민·신호</h4>
+          <div class="node" data-k="topic">상황·주제</div>
+          <div class="node" data-k="concern">고민 유형</div>
+          <div class="node" data-k="risk">위험 신호</div></div>
+        <div class="col"><h4>해결 · 규정·안내·도움</h4>
+          <div class="node" data-k="rule">근거 규정</div>
+          <div class="node" data-k="guide">대응 안내</div>
+          <div class="node" data-k="help">도움 기관</div></div>
+      </div>
+      <div class="trace" id="trace">왼쪽에서 질문을 보내면 이곳에 경로가 표시됩니다.</div>
+      <div class="note">※ 데모 내용은 시연용 가상 데이터입니다. 실제 클래스·관계는 전역자·신병 인터뷰와 국방부 공식 규정으로 설계합니다. 이 서비스는 진단·치료를 대신하지 않습니다.</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <span class="eyebrow">HOW IT WORKS</span>
+  <h2>온톨로지가 RAG 답변의 방향을 잡습니다</h2>
+  <p class="lead">군 인트라넷 설치형 서버 안에서 세 구성 요소가 함께 작동하며, 외부로 데이터를 보내지 않습니다.</p>
+  <div class="flow">
+    <div class="st"><h3>① 질문 접수</h3><p>신병이 일과 후 폰으로 자유롭게 질문</p></div>
+    <div class="st"><h3>② 온톨로지</h3><p>계급·부대·일과·고민 유형·위험 신호·도움 기관의 관계로 상황 파악</p></div>
+    <div class="st"><h3>③ RAG</h3><p>공식 규정·부대 자료·검증된 심리 자료에서 근거 검색 후 답변 생성</p></div>
+    <div class="st"><h3>④ 위기 감지 규칙</h3><p>위험 신호 조합이 기준을 넘으면 본인 동의 후 연결 안내</p></div>
+    <div class="st"><h3>⑤ 연결</h3><p>상담관 · 1303 · 전문 상담소 (최종 대응은 사람이)</p></div>
+  </div>
+  <div class="grid g3">
+    <div class="card"><span class="big">LLM</span><p style="margin-top:8px">자연스러운 안정 대화와 안내문 생성</p></div>
+    <div class="card"><span class="big">RAG + 온톨로지</span><p style="margin-top:8px">부대별 규정 근거를 표시하며 답변</p></div>
+    <div class="card"><span class="big">MCP</span><p style="margin-top:8px">장병e음 등 기존 시스템·도구와 연동</p></div>
+  </div>
+</div></section>
+
+<section id="trust" class="alt"><div class="wrap">
+  <span class="eyebrow">TRUST &amp; SAFETY</span>
+  <h2>비밀보장과 도입 허가를 설계로 먼저 풉니다</h2>
+  <table>
+    <tr><th>도입 우려</th><th>우리의 대응</th></tr>
+    <tr><td>보안 (외부망 차단)</td><td>군 인트라넷 내 설치형, 외부 서버로 데이터 전송 없음</td></tr>
+    <tr><td>개인정보·기록</td><td>대화 원문과 식별 정보 미저장, 개인 암호로 1차 보호</td></tr>
+    <tr><td>지휘계통 열람</td><td>간부·지휘계통 열람 권한 없음, 상담관 공유는 본인 동의 시에만</td></tr>
+    <tr><td>부대 통계</td><td>일정 인원 이상일 때만 비식별 통계 표시</td></tr>
+    <tr><td>위기 상황 책임</td><td>AI는 연결만 하고, 최종 대응은 상담관·1303·전문 상담사</td></tr>
+  </table>
+</div></section>
+
+<section id="biz"><div class="wrap">
+  <span class="eyebrow">BUSINESS</span>
+  <h2>장병은 무료, 국방부·각 군이 부대별로 구독합니다 (B2G)</h2>
+  <div class="grid g3">
+    <div class="card"><h3>TAM</h3><span class="big">18억 원+</span><p style="margin-top:8px">군 신병 + 경찰·소방 신규 임용자 × 연 1만 원</p></div>
+    <div class="card"><h3>SAM</h3><span class="big">약 18억 원</span><p style="margin-top:8px">매년 입영 약 18만 명 × 1만 원</p></div>
+    <div class="card" style="background:var(--y)"><h3>SOM</h3><span class="big" style="background:none">약 5.4억 원</span><p style="margin-top:8px;color:var(--ink)">3년 내 도입률 30% (가정)</p></div>
+  </div>
+  <table>
+    <tr><th>구분</th><th>1년차 (2027)</th><th>2년차 (2028)</th><th>3년차 (2029)</th></tr>
+    <tr><td>도입 범위</td><td>시범 1곳 + 첫 계약 1곳</td><td>도입 부대 10%</td><td>30% + 경찰·소방 시범</td></tr>
+    <tr><td>총매출</td><td>0.5억 원</td><td>2.0억 원</td><td>6.0억 원</td></tr>
+  </table>
+  <p class="note">모든 수치는 가정이며 시범 운영 결과로 조정합니다. 수익원: 구축 라이선스 · 부대별 연간 구독료 · 장병e음 API 연동료 · 비식별 통계(정책·연구).</p>
+</div></section>
+
+<section id="road" class="alt"><div class="wrap">
+  <span class="eyebrow">ROADMAP</span>
+  <h2>한 곳에서 증명하고 전 장병으로 넓힙니다</h2>
+  <div class="tl">
+    <div><b>2027 1Q</b><h4>고민 온톨로지</h4><p>인터뷰 10건, 고민 유형 10가지 표</p></div>
+    <div><b>2027 2Q</b><h4>연결 규칙</h4><p>1303 안내 규칙, 검증 실험 2건</p></div>
+    <div><b>2027 3Q</b><h4>4주 시범</h4><p>RAG 결합, 신병교육대·사단 1곳</p></div>
+    <div><b>2027 4Q~</b><h4>첫 계약·확대</h4><p>도입 전후 비교로 국방부 제안</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:40px">
+    <div class="card"><h3>MVP 포함 기능</h3><p>상황별 병영생활 안내 · 근거 규정 표시 · 1303·상담사 연결</p></div>
+    <div class="card"><h3>다음 버전으로</h3><p>부대별 세부 규정 확대 · 장병e음 연동 · 통계 대시보드</p></div>
+  </div>
+</div></section>
+
+<div class="cta"><div class="wrap">
+  <h2>고민이 위기가 되기 전, 먼저 듣는 AI</h2>
+  <p>신병교육대 또는 사단 한 곳에서 4주 시범 운영을 함께할 기회를 요청드립니다.</p>
+  <a class="btn dark" href="#demo">데모 다시 체험하기</a>
+</div></div>
+<footer><div class="wrap"><b>5팀</b> 조희정 · 최혜원 · 권호영 · 박승준 · 장채민 · 김시우 · 심리상담·사회복지·간호·치위생학과<br>MVP 초안 · 시연용 가상 데이터 · 진단·치료를 대신하지 않습니다 · 위기 시 국방헬프콜 1303</div></footer>
+
+<script>
+const $=s=>document.querySelector(s), msgs=$('#msgs'), trace=$('#trace');
+const nodes={};document.querySelectorAll('.node').forEach(n=>nodes[n.dataset.k]=n);
+const base=['rank','unit','week'];
+function reset(){Object.entries(nodes).forEach(([k,n])=>{n.classList.toggle('on',base.includes(k));n.classList.remove('risk')});}
+function light(map,risk){reset();Object.entries(map).forEach(([k,v])=>{const n=nodes[k];n.classList.add('on');if(k==='risk'&&risk)n.classList.add('risk');n.textContent=v;});}
+const KB=[
+ {k:['휴가','외박','외출'],map:{topic:'상황: 휴가 신청 절차',concern:'고민: 선임에게 묻기 눈치',risk:'위험 신호: 없음',rule:'OO대대 휴가 규정·표준 지침',guide:'묻는 순서 + 말하기 예시',help:'필요 시 소대 선임'},
+  a:'휴가 신청은 보통 “분대장 → 소대장 → 중대장” 순서로 보고하고 승인받는 흐름이에요. 지금 3주차면 아직 휴가 대상이 아닐 수 있으니 먼저 확인해 보면 좋아요.\n\n이렇게 말해 보세요:\n“분대장님, 휴가 신청 절차를 배우고 싶습니다. 언제 어떻게 말씀드리면 되겠습니까?”\n\n모르는 걸 묻는 건 잘못이 아니라 적응의 일부예요.',src:'근거: OO대대 휴가 규정(가상) · 표준 지침'},
+ {k:['보고','말투','다나까','존댓말','호칭'],map:{topic:'상황: 보고·말투',concern:'고민: 실수 두려움',risk:'위험 신호: 없음',rule:'병영생활 행동강령(가상)',guide:'상황별 보고 문장 예시',help:'필요 시 동기·분대장'},
+  a:'처음엔 누구나 어색해요. 핵심은 세 가지예요.\n① 끝을 “~습니다/~입니까”로\n② 결론부터 짧게\n③ 모르면 “확인 후 보고드리겠습니다”\n\n예) “이병 김민수, 지시하신 청소 완료했습니다. 추가 지시 있으십니까?”',src:'근거: 병영생활 행동강령(가상)'},
+ {k:['일과','점호','기상','취침','시간표'],map:{topic:'상황: 일과·점호',concern:'고민: 규칙을 몰라 긴장',risk:'위험 신호: 없음',rule:'OO대대 일과표(가상)',guide:'하루 흐름 한눈에 보기',help:'필요 시 분대장'},
+  a:'OO대대 일과 흐름(가상)이에요.\n06:30 기상·점호 → 08:00 아침 → 09:00 교육/작업 → 12:00 점심 → 18:00 저녁 → 일과 후 개인정비 → 22:00 취침\n\n3주차에는 외우려 하기보다 “다음에 뭐 하지?”를 옆 동기와 한 번씩 확인해 보세요.',src:'근거: OO대대 일과표(가상)'},
+ {k:['잠','수면','불면','못 자','못자'],map:{topic:'상황: 수면 부족',concern:'고민: 긴장·불안',risk:'위험 신호: 수면 부족 (주의 1단계)',rule:'신병 적응 지침(가상)',guide:'안정 호흡 + 수면 루틴',help:'지속 시 상담관'},risk:1,
+  a:'잠이 안 올 만큼 긴장돼 있었군요. 이 시기엔 많은 신병이 겪는 일이에요.\n\n오늘 밤 해볼 것: 4초 들이쉬고 6초 내쉬기를 5번. 내일 할 일을 머릿속으로 한 줄만 정리하기.\n\n일주일 넘게 이어지면 상담관과 이야기해 보는 걸 권해요. 원하시면 연결 방법을 알려드릴게요.',src:'근거: 신병 적응 지침(가상) · 심리상담 전공 검수'},
+ {k:['힘들','외로','눈치','불안','무서','긴장'],map:{topic:'상황: 적응 초기 스트레스',concern:'고민: 위축·눈치',risk:'위험 신호: 낮음 (모니터링)',rule:'신병 적응 지침(가상)',guide:'공감 + 작은 행동 1가지',help:'원하면 상담관 연결'},
+  a:'많이 긴장되고 눈치도 보였겠어요. 그렇게 느끼는 건 이상한 게 아니에요. 낯선 곳에서 규칙을 다 모르는 게 당연하니까요.\n\n오늘은 딱 하나만 해봐요. 동기 한 명에게 “오늘 제일 어려웠던 게 뭐야?”라고 물어보기. 비슷한 고민이 나올 가능성이 커요.\n\n더 무거워지면 언제든 이어서 말해 줘도 되고, 사람과 이야기하고 싶으면 상담관 연결도 도와줄게요.',src:'근거: 신병 적응 지침(가상) · 심리상담 전공 검수'}
+];
+const CRISIS=['죽고','죽을','자살','자해','사라지고','끝내고','때려','맞았','폭행','괴롭','가혹'];
+function add(cls,t,src){const d=document.createElement('div');d.className='m '+cls;d.textContent=t;if(src){const s=document.createElement('span');s.className='src';s.textContent=src;d.appendChild(s);}msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;}
+function crisis(){
+  light({topic:'상황: 심한 고통 표현',concern:'고민: 위기 가능성',risk:'위험 신호: 기준 초과',rule:'위기 대응 지침(가상)',guide:'캐묻지 않고 선택지 제시',help:'1303 · 상담관 (본인 동의 시)'},true);
+  trace.textContent='위험 신호 조합이 기준을 넘어 → 위기 감지 규칙 작동 → 본인 동의를 구한 뒤 1303·상담관 연결. 지휘계통에는 대화가 공유되지 않습니다.';
+  add('bot','지금 정말 힘든 마음이 느껴져요. 말해 줘서 고마워요. 혼자 견디지 않아도 돼요. 이 이야기를 캐묻지 않을게요.\n\n원하면 지금 바로 사람과 이어질 수 있어요.');
+  const c=document.createElement('div');c.className='crisis';
+  c.innerHTML='<b>도움 연결 (본인이 선택해요)</b><br>국방헬프콜 <b>1303</b> (24시간) · 병영생활 전문상담관<div class="row"><button class="p">1303 안내 받기</button><button>상담관 연결 요청</button><button>지금은 괜찮아요</button></div>';
+  c.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{c.querySelectorAll('button').forEach(x=>x.disabled=true);add('me',['1303 안내 받기','상담관 연결 요청','지금은 괜찮아요'][i]);add('bot',i<2?'동의해 줘서 고마워요. (데모) 실제 서비스에서는 본인 동의 후에만 연결 정보가 전달되며, 대화 원문은 공유되지 않아요. 연결되는 동안 제가 곁에 있을게요.':'알겠어요. 마음이 바뀌면 언제든 말해 줘요. 1303은 24시간 열려 있어요.');});
+  msgs.appendChild(c);msgs.scrollTop=msgs.scrollHeight;
+}
+function answer(text){
+  if(CRISIS.some(w=>text.includes(w))){crisis();return;}
+  const hit=KB.find(e=>e.k.some(w=>text.includes(w)));
+  if(hit){light(hit.map,hit.risk);trace.textContent='이등병·OO대대·3주차 맥락 → '+hit.map.topic.replace('상황: ','')+' → '+hit.map.rule+' 근거로 답변'+(hit.risk?' → 위험 신호 모니터링':'')+'.';add('bot',hit.a,hit.src);}
+  else{light({topic:'상황: 분류 중',concern:'고민: 확인 필요',risk:'위험 신호: 없음',rule:'검색 범위 밖 → 담당자 확인',guide:'되묻기 + 선택지',help:'분대장·상담관'},false);trace.textContent='온톨로지에서 일치하는 주제를 찾지 못해, 추측하지 않고 되묻습니다.';add('bot','아직 정확한 근거를 찾지 못했어요. 추측해서 알려드리면 위험할 수 있어서요.\n\n혹시 휴가·보고/말투·일과·잠·힘든 마음 중 가까운 게 있을까요? 아니면 더 자세히 적어 주세요.');}
+}
+function send(t){t=t.trim();if(!t)return;add('me',t);const ty=add('bot typing','생각하는 중…');setTimeout(()=>{ty.remove();answer(t)},600);}
+$('#form').onsubmit=e=>{e.preventDefault();const i=$('#q');send(i.value);i.value='';};
+['휴가 신청은 어떻게 하나요?','보고할 때 말투가 어려워요','일과가 어떻게 되나요?','요즘 잠이 안 와요','선임 눈치가 너무 보여서 힘들어요','다 끝내고 싶다는 생각이 들어요'].forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>send(t);$('#chips').appendChild(b);});
+add('bot','안녕하세요, 병영생활 가이드예요. 🟡\n계급이나 눈치 때문에 물어보기 어려운 건 저한테 편하게 물어보세요. 대화는 저장되지 않고, 지휘계통에는 공유되지 않아요.');
+</script>
+</body>
+</html>
