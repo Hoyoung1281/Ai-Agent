@@ -381,6 +381,25 @@ nav .wrap{height:76px;align-items:center}
 .node.on.risk span{font-size:19px}
 .gh{min-height:64px}
 @media(max-width:700px){.riskbar{grid-template-columns:1fr}.node{min-height:0}}
+
+/* title underline on every section heading */
+.lead{margin-top:22px!important;padding-top:0!important}
+.lead::before{display:none!important}
+section h2,.cta h2{position:relative;padding-bottom:22px;margin-bottom:0}
+section h2::after,.cta h2::after{content:"";position:absolute;left:0;bottom:0;width:72px;height:4px;border-radius:2px;background:var(--g)}
+.cta h2::after{left:50%;transform:translateX(-50%);background:#8EE6A0}
+section h2+*{margin-top:22px}
+
+/* chrome alignment fixes */
+.card.prob{border-width:1px!important;box-shadow:0 0 0 1px #E88B83,var(--sh1)}
+table th,table td{padding-left:25px!important}
+#problem table{display:block}
+#problem table colgroup{display:none}
+#problem table tbody{display:block;width:100%}
+#problem table tr{display:grid;grid-template-columns:calc(25% + 5px) calc(25% + 5px) 1fr}
+#problem table th,#problem table td{display:block;width:auto!important}
+nav ul{margin-right:-12px}
+.lead{max-width:900px!important}
 </style>
 </head>
 <body>
@@ -411,7 +430,7 @@ nav .wrap{height:76px;align-items:center}
 <section id="problem"><div class="wrap">
   <span class="eyebrow">PROBLEM</span>
   <h2>말 못 하고 키우는 적응 문제</h2>
-  <p class="lead">입대 초기 신병은 선임에게 묻기 부담스럽고, 상담은 ‘문제 있는 사람’으로 보일까 꺼립니다. 결국 혼자 참다가 어려움이 커진 뒤에야 드러납니다.</p>
+  <p class="lead">입대 초기 신병은 선임에게 묻기 부담스럽고, 상담은 ‘문제 있는 사람’으로 보일까 꺼립니다.<br>결국 혼자 참다가 어려움이 커진 뒤에야 드러납니다.</p>
   <div class="grid g4">
     <div class="card"><div class="num">1</div><h3>위축된 시작</h3><p>선임 지시 속에서 “뭘 해야 하지?”</p></div>
     <div class="card"><div class="num">2</div><h3>눈치로 배우기</h3><p>보고 따라 하지만 정확한 규정은 모름</p></div>
@@ -419,6 +438,7 @@ nav .wrap{height:76px;align-items:center}
     <div class="card"><div class="num">4</div><h3>동기에게 묻기</h3><p>동기도 잘 모르고 사수마다 말이 다름</p></div>
   </div>
   <table>
+    <colgroup><col style="width:calc(25% + 5px)"><col style="width:calc(25% + 5px)"><col></colgroup>
     <tr><th>기존 해결방법</th><th>한계</th><th>ONLI:A의 차별점</th></tr>
     <tr><td>선임·간부에게 질문</td><td>계급 차이, 눈치</td><td>익명으로 언제든 질문</td></tr>
     <tr><td>병영생활 전문상담관</td><td>‘문제 있는 사람’으로 보일까 꺼림</td><td>상담 전 단계의 낮은 문턱, 필요 시 연결</td></tr>
@@ -430,7 +450,7 @@ nav .wrap{height:76px;align-items:center}
 <section id="demo" class="alt"><div class="wrap">
   <span class="eyebrow">LIVE DEMO</span>
   <h2>신병이 되어 질문해 보세요</h2>
-  <p class="lead">아래는 규칙 기반 체험 데모입니다. 질문을 보낸 뒤 폰 아래의 ‘판단 과정’ 버튼을 누르면, 온톨로지에서 어떤 관계를 따라 답이 만들어졌는지 확인할 수 있습니다. (가상의 ‘OO대대’ 데이터)</p>
+  <p class="lead">아래는 규칙 기반 체험 데모입니다. 질문을 보낸 뒤 폰 아래의 ‘판단 과정’ 버튼을 누르면, 온톨로지에서 어떤 관계를 따라 답이 만들어졌는지 확인할 수 있습니다.<br>(가상의 ‘OO대대’ 데이터)</p>
   <div class="persona">
     <div class="pa-av">민</div>
     <div class="pa-id"><small>시연 페르소나 · 가상 인물</small><b>김민수 <span>(21세)</span></b><em>지금 이 화면은 김민수 이병의 질문을 기준으로 답을 만듭니다.</em></div>
@@ -481,7 +501,7 @@ nav .wrap{height:76px;align-items:center}
 <section id="how"><div class="wrap">
   <span class="eyebrow">HOW IT WORKS</span>
   <h2>온톨로지가 RAG 답변의 방향을 잡습니다</h2>
-  <p class="lead">군 인트라넷 설치형 서버 안에서 온톨로지와 RAG 두 축이 함께 작동하며, 외부로 데이터를 보내지 않습니다.</p>
+  <p class="lead">군 인트라넷 설치형 서버 안에서 온톨로지와 RAG 두 축이 함께 작동하며,<br>외부로 데이터를 보내지 않습니다.</p>
   <div class="flow">
     <div class="st"><h3>① 질문 접수</h3><p>신병이 일과 후 폰으로 자유롭게 질문</p></div>
     <div class="st"><h3>② 온톨로지</h3><p>계급·부대·일과·고민 유형·위험 신호·도움 기관의 관계로 상황 파악</p></div>
